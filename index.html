@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ROOT &amp; LOOP | Sustainable Dining</title>
+<style>
+:root{--ink:#21352b;--leaf:#526d50;--cream:#f6f2e8;--gold:#d49a45}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Arial,sans-serif;background:var(--cream);color:var(--ink);line-height:1.6}
+header{background:rgba(246,242,232,.97);position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:14px 7%;box-shadow:0 2px 12px #0001}
+.brand{font-size:1.45rem;font-weight:800;letter-spacing:2px}.brand span{color:var(--leaf)}nav a{color:var(--ink);text-decoration:none;margin-left:20px;font-weight:600}
+.hero{min-height:570px;padding:100px 8%;display:flex;align-items:center;color:white;background:linear-gradient(90deg,#14281ddd,#14281d33),url('https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=1800&q=85') center/cover}
+.hero div{max-width:620px}.eyebrow{letter-spacing:3px;text-transform:uppercase;color:#e8c58b;font-weight:bold}h1{font-size:clamp(2.8rem,6vw,5rem);line-height:1.03;margin:15px 0}.hero p{font-size:1.15rem}
+.btn{display:inline-block;background:var(--gold);color:#17271d;padding:13px 22px;border-radius:3px;text-decoration:none;font-weight:bold;margin-top:12px}
+section{padding:72px 8%}.section-title{text-align:center;margin:0 0 12px;font-size:2.2rem}.intro{text-align:center;max-width:760px;margin:0 auto 35px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:22px}.card{background:white;border-radius:8px;overflow:hidden;box-shadow:0 5px 20px #0000000c}.card img{width:100%;height:190px;object-fit:cover}.card-content{padding:18px}.price{color:#9a6725;font-weight:bold}
+.story{background:#e8e9dc}.story-grid{display:grid;grid-template-columns:1fr 1fr;gap:38px;align-items:center}.story-grid img{width:100%;height:370px;object-fit:cover;border-radius:8px}
+.stats{background:var(--ink);color:white}.stats .grid{text-align:center}.stat strong{display:block;font-size:2.4rem;color:#e8c58b}
+.gallery img{width:100%;height:250px;object-fit:cover;border-radius:7px}.details{background:#e8e9dc}.details .card{padding:22px}.details h3{margin-top:0}
+.video{width:100%;aspect-ratio:16/9;border:0;border-radius:8px;background:#21352b;color:white}footer{background:#14251c;color:#eee;text-align:center;padding:30px}
+@media(max-width:700px){header{display:block}nav{margin-top:10px}nav a{margin:0 12px 0 0}.story-grid{grid-template-columns:1fr}.hero{min-height:500px}}
+</style></head>
+<body>
+<header><div class="brand">ROOT <span>&amp; LOOP</span></div><nav><a href="#story">Our Story</a><a href="#menu">Menu</a><a href="#space">Restaurant</a><a href="#contact">Contact</a></nav></header>
+<main>
+<section class="hero"><div><div class="eyebrow">Farm-to-table • Zero waste • Seasonal</div><h1>Good food.<br>Better future.</h1><p>A creative dining experience where local ingredients, seasonal cooking and zero-waste thinking meet.</p><a class="btn" href="#menu">Explore our menu</a></div></section>
+<section id="story" class="story"><div class="story-grid"><div><div class="eyebrow">The story behind our name</div><h2 class="section-title" style="text-align:left">Rooted in nature, made for tomorrow.</h2><p>ROOT &amp; LOOP is an innovative farm-to-table restaurant built around a simple promise: delicious food should respect the planet. We work with nearby growers, design seasonal menus and turn kitchen by-products into stocks, sauces and compost.</p><p><b>Logo story:</b> The circular loop represents reuse, renewal and our zero-waste promise. The roots symbolize local farmers and seasonal ingredients. The ampersand (&amp;) connects people, nature and food in one shared experience.</p><p><b>Project founder:</b> Fadime</p></div><img src="https://images.unsplash.com/photo-1559339352-11d035aa65de?auto=format&fit=crop&w=1100&q=85" alt="Warm sustainable restaurant interior"></div></section>
+<section id="menu"><h2 class="section-title">Seasonal Menu</h2><p class="intro">A sample spring menu. Menu items and prices are proposed for this student project.</p>
+<div class="grid">
+<article class="card"><img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=800&q=85" alt="Seasonal garden bowl"><div class="card-content"><h3>Garden Harvest Bowl</h3><p>Roasted seasonal vegetables, green lentils, herb dressing and toasted seeds.</p><span class="price">₺290</span></div></article>
+<article class="card"><img src="https://images.unsplash.com/photo-1473093295043-cdd812d0e601?auto=format&fit=crop&w=800&q=85" alt="Fresh pasta"><div class="card-content"><h3>Wild Herb Tagliatelle</h3><p>Fresh pasta, wild herbs, mushroom ragout and aged cheese.</p><span class="price">₺360</span></div></article>
+<article class="card"><img src="https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=800&q=85" alt="Roasted vegetable dish"><div class="card-content"><h3>Ember-Roasted Roots</h3><p>Fire-roasted root vegetables, tahini-lemon cream and crispy chickpeas.</p><span class="price">₺320</span></div></article>
+<article class="card"><img src="https://images.unsplash.com/photo-1488477181946-6428a0291777?auto=format&fit=crop&w=800&q=85" alt="Fruit dessert"><div class="card-content"><h3>Orchard Panna Cotta</h3><p>Vanilla cream, seasonal fruit compote and oat crumble.</p><span class="price">₺190</span></div></article>
+<article class="card"><img src="https://images.unsplash.com/photo-1490645935967-10de6ba17061?auto=format&fit=crop&w=800&q=85" alt="Seasonal salad"><div class="card-content"><h3>Zero-Waste Mezze Plate</h3><p>Chef's daily selection using seasonal vegetables and preserved produce.</p><span class="price">₺260</span></div></article>
+<article class="card"><img src="https://images.unsplash.com/photo-1499636136210-6f4ee915583e?auto=format&fit=crop&w=800&q=85" alt="Dessert"><div class="card-content"><h3>Carob & Cocoa Tart</h3><p>Local carob, dark chocolate ganache and nut praline.</p><span class="price">₺210</span></div></article>
+</div></section>
+<section class="stats" id="space"><h2 class="section-title">A Thoughtful Space</h2><p class="intro">Designed for comfortable service, seasonal food and a welcoming atmosphere.</p><div class="grid"><div class="stat"><strong>18</strong>Dining tables</div><div class="stat"><strong>12</strong>Employees</div><div class="stat"><strong>240 m²</strong>Total area</div><div class="stat"><strong>2.5×</strong>Estimated daily table turnover</div></div></section>
+<section class="gallery"><h2 class="section-title">Come Inside</h2><p class="intro">A glimpse of the dining room and restaurant atmosphere.</p><div class="grid"><img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=900&q=85" alt="Restaurant dining room"><img src="https://images.unsplash.com/photo-1552566626-52f8b828add9?auto=format&fit=crop&w=900&q=85" alt="Restaurant exterior and terrace"><img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=900&q=85" alt="Restaurant table setting"></div></section>
+<section class="details" id="contact"><h2 class="section-title">Visit ROOT &amp; LOOP</h2><div class="grid">
+<div class="card"><h3>Chef & Owner</h3><p><b>Project founder:</b> Fadime</p><p>The restaurant's kitchen focuses on seasonal produce, creative techniques and responsible sourcing.</p></div>
+<div class="card"><h3>Location & Contact</h3><p><b>Address:</b> [Enter the restaurant's final address, Antalya, Türkiye]</p><p><b>Phone:</b> [Enter a contact number]</p><p><b>Email:</b> [Enter a project email address]</p><p><b>Opening hours:</b> Tuesday–Sunday, 12:00–22:00 (proposed)</p></div>
+<div class="card"><h3>Promotional Video</h3><p>Add your own promotional video (maximum 2 minutes) by replacing the placeholder below with an embed link from YouTube.</p><iframe class="video" src="about:blank" title="Promotional video placeholder"></iframe><p><small>Before submission, replace <code>about:blank</code> with your YouTube embed URL.</small></p></div>
+</div></section>
+</main><footer><b>ROOT &amp; LOOP</b><br>Good food. Better future.<br><small>Final Project • GMS 1007 Basic Office Programs • Prepared by Fadime</small></footer>
+</body></html>

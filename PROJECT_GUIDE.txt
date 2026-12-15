@@ -1,0 +1,85 @@
+ROOT & LOOP
+GMS 1007 BASIC OFFICE PROGRAMS — FINAL PROJECT
+Prepared by: Fadime
+Project type: Individual
+Project language: English
+
+1. INNOVATIVE RESTAURANT IDEA
+Restaurant name: ROOT & LOOP
+Slogan: Good food. Better future.
+Concept: A sustainable farm-to-table restaurant focused on local ingredients, seasonal menus and a zero-waste kitchen.
+Innovation: The restaurant plans dishes around seasonal local produce and reuses suitable kitchen by-products in stocks, sauces and composting.
+
+LOGO STORY
+The circular loop represents reuse, renewal and the restaurant's zero-waste promise. The roots symbolize local farmers and seasonal ingredients. The ampersand connects people, nature and food in one shared experience.
+The website currently uses a text-based wordmark. A separate graphic logo can be added if the instructor requires an image logo.
+
+2. RESTAURANT WEBSITE
+File: index.html
+The website includes:
+- Restaurant name and slogan
+- Restaurant concept and logo story
+- Seasonal menu with food images and proposed prices
+- Restaurant capacity and business information
+- Interior and exterior atmosphere photographs
+- Chef/founder information
+- Location and contact section
+- Promotional video placeholder
+
+3. RESTAURANT DETAILS
+These are proposed project values and must be confirmed/edited before submission:
+- Tables: 18
+- Employees: 12
+- Restaurant area: 240 m²
+- Estimated daily table turnover: 2.5 times
+- Opening hours: Tuesday–Sunday, 12:00–22:00
+- Founder/project owner: Fadime
+- Address, phone and project email: enter final details in index.html
+- Menu prices: illustrative sample prices in Turkish lira
+
+4. SERVICE MANAGEMENT PROGRAM
+File: service-management.html
+Features:
+- 18-table floor plan
+- Available/occupied table status
+- Order taking and quantity selection
+- Employee assignment
+- Active order list
+- Completing orders and closing tables
+- Daily completed-session and table-turnover statistics
+The demo stores information in the browser's localStorage. It is not connected to a shared online database.
+
+5. PROMOTIONAL VIDEO
+The assignment requires a promotional video of no more than 2 minutes, embedded on the restaurant website.
+To complete:
+- Create a short video introducing ROOT & LOOP, its concept, food and dining atmosphere.
+- Upload it to YouTube as Unlisted (or use a sharing method approved by the instructor).
+- In index.html, replace the iframe src="about:blank" with the video's YouTube embed URL.
+Example embed URL format: https://www.youtube.com/embed/VIDEO_ID
+
+6. GITHUB PUBLISHING
+- Create a GitHub repository named root-and-loop-final-project.
+- Upload index.html and service-management.html to the repository root.
+- Go to Settings > Pages.
+- Choose Deploy from a branch.
+- Select branch main and folder /(root), then Save.
+After publishing, the links will follow this pattern:
+Website: https://YOUR-USERNAME.github.io/root-and-loop-final-project/
+Management: https://YOUR-USERNAME.github.io/root-and-loop-final-project/service-management.html
+
+Because this is an individual project, Fadime is the only group member. The assignment's collaborator instruction applies to all members if the work is done as a group.
+
+7. FINAL SUBMISSION CHECKLIST
+[ ] Confirm the menu and proposed prices.
+[ ] Add the final restaurant address, phone number and email.
+[ ] Confirm the restaurant capacity and staffing details.
+[ ] Add a separate graphic logo if required.
+[ ] Create and embed the promotional video (maximum 2 minutes).
+[ ] Test both HTML files in a browser.
+[ ] Upload both files to GitHub.
+[ ] Enable GitHub Pages and test both public links.
+[ ] Generate the similarity report using the method accepted by the instructor; the target is below 10%. No similarity percentage is claimed until a report is generated.
+[ ] Submit both HTML links/files and the similarity report.
+
+IMPORTANT
+The images are loaded from Unsplash and require an internet connection. The restaurant address, phone, email and video are placeholders that must be completed. Google Sheets/Firebase is an optional advanced task in the assignment and is not currently connected.
