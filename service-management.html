@@ -10,18 +10,208 @@
 <section class="panel"><h2>Take an Order</h2><div class="field"><label>Table</label><select id="tableSelect"></select></div><div class="field"><label>Menu item</label><select id="item"><option>Garden Harvest Bowl</option><option>Wild Herb Tagliatelle</option><option>Ember-Roasted Roots</option><option>Orchard Panna Cotta</option><option>Zero-Waste Mezze Plate</option><option>Carob & Cocoa Tart</option></select></div><div class="field"><label>Quantity</label><input id="qty" type="number" min="1" value="1"></div><div class="field"><label>Employee</label><select id="employee"><option>Fadime — Restaurant Manager</option><option>Server 1</option><option>Server 2</option><option>Runner 1</option></select></div><button class="btn" onclick="addOrder()">Add Order</button><h3>Active Orders</h3><div id="orders"><p class="muted">No orders yet.</p></div></section></div>
 <div class="layout"><section class="panel"><h2>Employees on Service</h2><p class="muted">Proposed staffing plan for the 12-person restaurant team.</p><div id="staff"></div></section><section class="panel"><h2>Daily Service Statistics</h2><p>Completed table sessions: <b id="completed">0</b></p><p>Estimated daily turnover: <b id="turnover2">0.0</b> turns / table</p><p class="muted">Turnover = completed sessions ÷ 18 tables. Demo data is stored in this browser using localStorage.</p></section></div></div>
 <footer>GMS 1007 Basic Office Programs • Final Project by Fadime • Educational front-end demo</footer>
+
 <script>
-const TOTAL=18, staff=['Fadime — Restaurant Manager','Server 1','Server 2','Server 3','Runner 1','Host','Kitchen Team (6)'];
-let state=JSON.parse(localStorage.getItem('rootLoopFadimeState')||'null')||{occupied:[],orders:[],completed:0};
-function save(){localStorage.setItem('rootLoopFadimeState',JSON.stringify(state));render()}
-function render(){const area=document.getElementById('tables');area.innerHTML='';for(let i=1;i<=TOTAL;i++){let busy=state.occupied.includes(i),b=document.createElement('button');b.className='table '+(busy?'busy':'free');b.innerHTML='Table '+i+'<small>'+(busy?'Occupied — click to free':'Available — click to occupy')+'</small>';b.onclick=()=>toggle(i);area.appendChild(b)}
-let sel=document.getElementById('tableSelect'),old=sel.value;sel.innerHTML='';for(let i=1;i<=TOTAL;i++){let o=document.createElement('option');o.value=i;o.textContent='Table '+i+(state.occupied.includes(i)?' (occupied)':'');sel.appendChild(o)}if(old)sel.value=old;
-document.getElementById('occupied').textContent=state.occupied.length;document.getElementById('available').textContent=TOTAL-state.occupied.length;document.getElementById('ordersCount').textContent=state.orders.length;document.getElementById('completed').textContent=state.completed;let t=(state.completed/TOTAL).toFixed(2);document.getElementById('turnover').textContent=t;document.getElementById('turnover2').textContent=t;
-let orders=document.getElementById('orders');orders.innerHTML=state.orders.length?'':'<p class="muted">No active orders.</p>';state.orders.forEach((o,idx)=>{let d=document.createElement('div');d.className='order';d.innerHTML='<b>Table '+o.table+'</b> — '+o.item+' × '+o.qty+'<br><span class="muted">'+o.employee+'</span> <button class="btn alt" onclick="completeOrder('+idx+')">Complete / close table</button>';orders.appendChild(d)});
-document.getElementById('staff').innerHTML=staff.map((s,i)=>'<p>● '+s+' <span class="muted">— '+(i===0?'Management':i<5?'Front of house':'Kitchen support')+'</span></p>').join('')}
-function toggle(n){if(state.occupied.includes(n)){state.occupied=state.occupied.filter(x=>x!==n);state.completed++}else state.occupied.push(n);save()}
-function addOrder(){let table=+document.getElementById('tableSelect').value;if(state.orders.some(o=>o.table===table)){alert('This table already has an active order.');return}let qty=Math.max(1,+document.getElementById('qty').value||1);state.orders.push({table,item:document.getElementById('item').value,qty,employee:document.getElementById('employee').value});if(!state.occupied.includes(table))state.occupied.push(table);save()}
-function completeOrder(i){let table=state.orders[i].table;state.orders.splice(i,1);state.occupied=state.occupied.filter(x=>x!==table);state.completed++;save()}
-function resetDay(){if(confirm('Clear all demo orders and reset today’s statistics?')){state={occupied:[],orders:[],completed:0};save()}}
+const TOTAL = 18;
+
+const staff = [
+  'Fadime — Restaurant Manager',
+  'Server 1',
+  'Server 2',
+  'Server 3',
+  'Runner 1',
+  'Host',
+  'Kitchen Team (6)'
+];
+
+let state = JSON.parse(localStorage.getItem('rootLoopFadimeState') || 'null') || {
+  occupied: [],
+  orders: [],
+  completed: 0,
+  employeeCompleted: {}
+};
+
+state.employeeCompleted = state.employeeCompleted || {};
+
+document.getElementById('employee').innerHTML =
+  staff.slice(0, 5).map(s =>
+    '<option>' + s + '</option>'
+  ).join('');
+
+function save() {
+  localStorage.setItem('rootLoopFadimeState', JSON.stringify(state));
+  render();
+}
+
+function render() {
+  const area = document.getElementById('tables');
+  area.innerHTML = '';
+
+  for (let i = 1; i <= TOTAL; i++) {
+    let busy = state.occupied.includes(i);
+    let b = document.createElement('button');
+    b.className = 'table ' + (busy ? 'busy' : 'free');
+    b.innerHTML = 'Table ' + i + '<small>' +
+      (busy ? 'Occupied — click to free' : 'Available — click to occupy') +
+      '</small>';
+    b.onclick = () => toggle(i);
+    area.appendChild(b);
+  }
+
+  let sel = document.getElementById('tableSelect');
+  let old = sel.value;
+  sel.innerHTML = '';
+
+  for (let i = 1; i <= TOTAL; i++) {
+    let o = document.createElement('option');
+    o.value = i;
+    o.textContent = 'Table ' + i +
+      (state.occupied.includes(i) ? ' (occupied)' : '');
+    sel.appendChild(o);
+  }
+
+  if (old) sel.value = old;
+
+  document.getElementById('occupied').textContent = state.occupied.length;
+  document.getElementById('available').textContent = TOTAL - state.occupied.length;
+  document.getElementById('ordersCount').textContent = state.orders.length;
+  document.getElementById('completed').textContent = state.completed;
+
+  let t = (state.completed / TOTAL).toFixed(2);
+
+  document.getElementById('turnover').textContent = t;
+  document.getElementById('turnover2').textContent = t;
+
+  let orders = document.getElementById('orders');
+
+  orders.innerHTML = state.orders.length
+    ? ''
+    : '<p class="muted">No active orders.</p>';
+
+  state.orders.forEach((o, idx) => {
+    let d = document.createElement('div');
+    d.className = 'order';
+
+    d.innerHTML = '<b>Table ' + o.table + '</b> — ' +
+      o.item + ' × ' + o.qty +
+      '<br><span class="muted">' + o.employee +
+      '</span> <button class="btn alt" onclick="completeOrder(' +
+      idx + ')">Complete / close table</button>';
+
+    orders.appendChild(d);
+  });
+
+  renderStaff();
+}
+
+function renderStaff() {
+  let html = '<div style="overflow-x:auto">' +
+    '<table style="width:100%;border-collapse:collapse;font-size:14px">' +
+    '<thead style="background:#21352b;color:white">' +
+    '<tr>' +
+    '<th style="padding:12px;text-align:left">Employee</th>' +
+    '<th style="padding:12px">Active Orders</th>' +
+    '<th style="padding:12px">Completed Orders</th>' +
+    '<th style="padding:12px">Status</th>' +
+    '</tr></thead><tbody>';
+
+  staff.forEach((s, i) => {
+    let active = state.orders.filter(o => o.employee === s).length;
+    let completed = state.employeeCompleted[s] || 0;
+    let support = i >= 5;
+    let status = support ? 'Support' : active > 0 ? 'Busy' : 'Available';
+    let color = support ? '#68756b' : active > 0 ? '#a33d30' : '#397345';
+
+    html += '<tr style="border-bottom:1px solid #e6e9e2">' +
+      '<td style="padding:12px">' + s + '</td>' +
+      '<td style="padding:12px;text-align:center">' +
+      (support ? '—' : active) + '</td>' +
+      '<td style="padding:12px;text-align:center">' +
+      (support ? '—' : completed) + '</td>' +
+      '<td style="padding:12px;text-align:center;font-weight:bold;color:' +
+      color + '">' + status + '</td></tr>';
+  });
+
+  html += '</tbody></table></div>';
+  html += '<p class="muted">Employee statistics update automatically. Status is based on active orders.</p>';
+
+  document.getElementById('staff').innerHTML = html;
+}
+
+function toggle(n) {
+  if (state.occupied.includes(n)) {
+    if (state.orders.some(o => o.table === n)) {
+      alert('Please complete the active order before closing this table.');
+      return;
+    }
+
+    state.occupied = state.occupied.filter(x => x !== n);
+    state.completed++;
+  } else {
+    state.occupied.push(n);
+  }
+
+  save();
+}
+
+function addOrder() {
+  let table = +document.getElementById('tableSelect').value;
+
+  if (state.orders.some(o => o.table === table)) {
+    alert('This table already has an active order.');
+    return;
+  }
+
+  let qty = Number(document.getElementById('qty').value);
+
+  if (!Number.isInteger(qty) || qty < 1) {
+    alert('Please enter a valid quantity.');
+    return;
+  }
+
+  state.orders.push({
+    table: table,
+    item: document.getElementById('item').value,
+    qty: qty,
+    employee: document.getElementById('employee').value
+  });
+
+  if (!state.occupied.includes(table)) {
+    state.occupied.push(table);
+  }
+
+  save();
+}
+
+function completeOrder(i) {
+  let order = state.orders[i];
+
+  state.employeeCompleted[order.employee] =
+    (state.employeeCompleted[order.employee] || 0) + 1;
+
+  state.orders.splice(i, 1);
+
+  state.occupied = state.occupied.filter(x => x !== order.table);
+
+  state.completed++;
+  save();
+}
+
+function resetDay() {
+  if (confirm('Clear all demo orders and reset today’s statistics?')) {
+    state = {
+      occupied: [],
+      orders: [],
+      completed: 0,
+      employeeCompleted: {}
+    };
+
+    save();
+  }
+}
+
 render();
-</script></body></html>
+</script>
+</body>
+</html>
+
